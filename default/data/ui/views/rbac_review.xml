@@ -1,0 +1,34 @@
+<form version="1.1" theme="dark">
+  <label>Access review</label>
+  <description>Review each user's effective access and record a decision (keep, revoke, change). Decisions are kept in the rbac_attestations collection.</description>
+  <fieldset submitButton="true" autoRun="true">
+    <input type="text" token="ruser" searchWhenChanged="false"><label>User to review</label><default></default></input>
+    <input type="dropdown" token="decision" searchWhenChanged="false">
+      <label>Decision</label><choice value="keep">Keep</choice><choice value="change">Change</choice><choice value="revoke">Revoke</choice><default>keep</default>
+    </input>
+    <input type="text" token="comment" searchWhenChanged="false"><label>Comment</label><default></default></input>
+  </fieldset>
+  <row>
+    <panel depends="$ruser$">
+      <title>Recorded decision</title>
+      <table>
+        <search><query>| rbac view=attest user="$ruser$" decision=$decision$ comment="$comment$" | eval time=strftime(time,"%Y-%m-%d %H:%M") | table user decision comment reviewer time roles</query><earliest>-1m</earliest><latest>now</latest></search>
+        <option name="drilldown">none</option>
+      </table>
+    </panel>
+  </row>
+  <row>
+    <panel>
+      <title>Users and their last review</title>
+      <table>
+        <search><query>| rbac view=users | join type=left user [| inputlookup rbac_attestations | sort - time | dedup user | eval last_review=strftime(time,"%Y-%m-%d"), last_decision=decision | fields user last_review last_decision reviewer]
+| eval review_due=if(isnull(last_review) OR strptime(last_review,"%Y-%m-%d") &lt; relative_time(now(),"-90d"), "yes", "no")
+| table user type roles is_admin privileged_capabilities last_login inactive last_review last_decision reviewer review_due | sort - is_admin</query><earliest>-1m</earliest><latest>now</latest></search>
+        <option name="count">20</option>
+        <option name="drilldown">cell</option>
+        <drilldown><set token="form.ruser">$row.user$</set></drilldown>
+        <format type="color" field="review_due"><colorPalette type="map">{"yes":#E84A5F,"no":#2EA76F}</colorPalette></format>
+      </table>
+    </panel>
+  </row>
+</form>

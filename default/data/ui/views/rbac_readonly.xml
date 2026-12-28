@@ -1,0 +1,143 @@
+<dashboard version="2" theme="dark">
+  <label>Read-only RBAC view</label>
+  <description>Daily snapshot readable by every user (no admin rights needed).</description>
+  <definition><![CDATA[
+{
+  "title": "Read-only RBAC view",
+  "description": "Daily snapshot readable by every user (no admin rights needed).",
+  "dataSources": {
+    "ds_1": {
+      "type": "ds.search",
+      "options": {
+        "query": "| inputlookup rbac_roles_snapshot.csv | table role inheritance users effective_capabilities searchable_indexes"
+      },
+      "name": "ds_1"
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "options": {
+        "query": "| inputlookup rbac_indexes_snapshot.csv | table index role_count user_count roles"
+      },
+      "name": "ds_2"
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "options": {
+        "query": "| inputlookup rbac_users_snapshot.csv | table user type roles is_admin"
+      },
+      "name": "ds_3"
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.markdown",
+      "options": {
+        "markdown": "Updated every day at 05:20 by the *RBAC - daily snapshot* searches. Ask an administrator for changes.",
+        "fontColor": "#E1E6EB"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10
+      },
+      "title": "Roles",
+      "dataSources": {
+        "primary": "ds_1"
+      }
+    },
+    "viz_3": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10
+      },
+      "title": "Index access",
+      "dataSources": {
+        "primary": "ds_2"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.table",
+      "options": {
+        "count": 10
+      },
+      "title": "Users",
+      "dataSources": {
+        "primary": "ds_3"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 70
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 70,
+          "w": 1440,
+          "h": 360
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 430,
+          "w": 720,
+          "h": 360
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 430,
+          "w": 720,
+          "h": 360
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time"
+    ]
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

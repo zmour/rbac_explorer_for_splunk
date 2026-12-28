@@ -1,0 +1,295 @@
+<dashboard version="2" theme="dark">
+  <label>RBAC overview</label>
+  <description>Who can do what: risk findings, admins, privileged capabilities. Needs an admin or sc_admin role.</description>
+  <definition><![CDATA[
+{
+  "title": "RBAC overview",
+  "description": "Who can do what: risk findings, admins, privileged capabilities. Needs an admin or sc_admin role.",
+  "dataSources": {
+    "ds_1": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=review | where severity=\"high\" | stats count"
+      },
+      "name": "ds_1"
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=review | where severity=\"medium\" | stats count"
+      },
+      "name": "ds_2"
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=users | where is_admin=\"true\" | stats count"
+      },
+      "name": "ds_3"
+    },
+    "ds_4": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=users | stats count"
+      },
+      "name": "ds_4"
+    },
+    "ds_5": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=roles | stats count"
+      },
+      "name": "ds_5"
+    },
+    "ds_6": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=review | table severity finding subject detail"
+      },
+      "name": "ds_6"
+    },
+    "ds_7": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=review | stats count by finding | sort - count"
+      },
+      "name": "ds_7"
+    },
+    "ds_8": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=users | stats count by type"
+      },
+      "name": "ds_8"
+    },
+    "ds_9": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=roles | sort - users | head 12 | table role users"
+      },
+      "name": "ds_9"
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorFontSize": 44,
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "majorColor": "#E84A5F"
+      },
+      "title": "High findings",
+      "dataSources": {
+        "primary": "ds_1"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorFontSize": 44,
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "majorColor": "#F2B134"
+      },
+      "title": "Medium findings",
+      "dataSources": {
+        "primary": "ds_2"
+      }
+    },
+    "viz_3": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorFontSize": 44,
+        "sparklineDisplay": "off",
+        "trendDisplay": "off",
+        "majorColor": "#EF8354"
+      },
+      "title": "Admin users",
+      "dataSources": {
+        "primary": "ds_3"
+      }
+    },
+    "viz_4": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorFontSize": 44,
+        "sparklineDisplay": "off",
+        "trendDisplay": "off"
+      },
+      "title": "Users",
+      "dataSources": {
+        "primary": "ds_4"
+      }
+    },
+    "viz_5": {
+      "type": "splunk.singlevalue",
+      "options": {
+        "majorFontSize": 44,
+        "sparklineDisplay": "off",
+        "trendDisplay": "off"
+      },
+      "title": "Roles",
+      "dataSources": {
+        "primary": "ds_5"
+      }
+    },
+    "viz_6": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12
+      },
+      "title": "Risk findings",
+      "dataSources": {
+        "primary": "ds_6"
+      }
+    },
+    "viz_7": {
+      "type": "splunk.bar",
+      "options": {},
+      "title": "Findings by type",
+      "dataSources": {
+        "primary": "ds_7"
+      }
+    },
+    "viz_8": {
+      "type": "splunk.column",
+      "options": {},
+      "title": "Users by type",
+      "dataSources": {
+        "primary": "ds_8"
+      }
+    },
+    "viz_9": {
+      "type": "splunk.bar",
+      "options": {},
+      "title": "Roles with the most users",
+      "dataSources": {
+        "primary": "ds_9"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 288,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 288,
+          "y": 0,
+          "w": 288,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 576,
+          "y": 0,
+          "w": 288,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_4",
+        "type": "block",
+        "position": {
+          "x": 864,
+          "y": 0,
+          "w": 288,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_5",
+        "type": "block",
+        "position": {
+          "x": 1152,
+          "y": 0,
+          "w": 288,
+          "h": 150
+        }
+      },
+      {
+        "item": "viz_6",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 150,
+          "w": 900,
+          "h": 400
+        }
+      },
+      {
+        "item": "viz_7",
+        "type": "block",
+        "position": {
+          "x": 900,
+          "y": 150,
+          "w": 540,
+          "h": 400
+        }
+      },
+      {
+        "item": "viz_8",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 550,
+          "w": 720,
+          "h": 300
+        }
+      },
+      {
+        "item": "viz_9",
+        "type": "block",
+        "position": {
+          "x": 720,
+          "y": 550,
+          "w": 720,
+          "h": 300
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time"
+    ]
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>

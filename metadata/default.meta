@@ -1,0 +1,19 @@
+[]
+access = read : [ * ], write : [ admin, sc_admin ]
+export = none
+
+[commands/rbac]
+access = read : [ admin, sc_admin ], write : [ admin, sc_admin ]
+export = system
+
+[collections/rbac_attestations]
+access = read : [ admin, sc_admin ], write : [ admin, sc_admin ]
+
+[transforms/rbac_attestations]
+access = read : [ admin, sc_admin ], write : [ admin, sc_admin ]
+
+[lookups]
+access = read : [ * ], write : [ admin, sc_admin ]
+
+[transforms]
+export = none

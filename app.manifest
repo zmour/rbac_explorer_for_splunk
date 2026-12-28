@@ -1,0 +1,57 @@
+{
+  "schemaVersion": "2.0.0",
+  "info": {
+    "title": "RBAC Explorer and Access Review for Splunk",
+    "id": {
+      "group": null,
+      "name": "rbac_explorer_for_splunk",
+      "version": "1.1.0"
+    },
+    "author": [
+      {
+        "name": "Ali Zemour",
+        "email": "ali.zemour@gmail.com",
+        "company": null
+      }
+    ],
+    "releaseDate": null,
+    "description": "Understand and review who can do what in Splunk: role inheritance, effective capabilities and searchable indexes per role and per user (Splunk, SAML and LDAP users), index-to-role access matrix, risk findings (privileged capabilities, all-index access, admin inheritance, sc_admin missing capabilities, users without roles, inactive local users) and a periodic access review with keep or revoke decisions. Daily snapshots give read-only RBAC views to non-admin users. Zero configuration.",
+    "classification": {
+      "intendedAudience": "IT Professionals",
+      "categories": [
+        "Security, Fraud & Compliance",
+        "Utilities"
+      ],
+      "developmentStatus": "Production/Stable"
+    },
+    "commonInformationModels": null,
+    "license": {
+      "name": "Apache License 2.0",
+      "text": "LICENSES/LICENSE.txt",
+      "uri": "https://www.apache.org/licenses/LICENSE-2.0"
+    },
+    "privacyPolicy": {
+      "name": null,
+      "text": null,
+      "uri": null
+    },
+    "releaseNotes": {
+      "name": "README",
+      "text": "README.txt",
+      "uri": null
+    }
+  },
+  "dependencies": null,
+  "tasks": null,
+  "inputGroups": null,
+  "incompatibleApps": null,
+  "platformRequirements": null,
+  "supportedDeployments": [
+    "_standalone",
+    "_distributed",
+    "_search_head_clustering"
+  ],
+  "targetWorkloads": [
+    "_search_heads"
+  ]
+}

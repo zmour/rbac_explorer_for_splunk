@@ -1,0 +1,126 @@
+<dashboard version="2" theme="dark">
+  <label>RBAC explorer</label>
+  <description>Roles, users and index access in detail.</description>
+  <definition><![CDATA[
+{
+  "title": "RBAC explorer",
+  "description": "Roles, users and index access in detail.",
+  "dataSources": {
+    "ds_1": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=roles | table role inheritance users effective_capabilities privileged_capabilities searchable_indexes search_filter"
+      },
+      "name": "ds_1"
+    },
+    "ds_2": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=users | table user type roles all_roles is_admin privileged_capabilities searchable_indexes last_login inactive"
+      },
+      "name": "ds_2"
+    },
+    "ds_3": {
+      "type": "ds.search",
+      "options": {
+        "query": "| rbac view=indexes | table index role_count user_count roles"
+      },
+      "name": "ds_3"
+    }
+  },
+  "visualizations": {
+    "viz_1": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12
+      },
+      "title": "Roles: inheritance, effective capabilities, indexes",
+      "dataSources": {
+        "primary": "ds_1"
+      }
+    },
+    "viz_2": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12
+      },
+      "title": "Users: every role reached and effective access",
+      "dataSources": {
+        "primary": "ds_2"
+      }
+    },
+    "viz_3": {
+      "type": "splunk.table",
+      "options": {
+        "count": 12
+      },
+      "title": "Index access matrix",
+      "dataSources": {
+        "primary": "ds_3"
+      }
+    }
+  },
+  "inputs": {
+    "input_time": {
+      "type": "input.timerange",
+      "title": "Time range",
+      "options": {
+        "token": "global_time",
+        "defaultValue": "-24h@h,now"
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "options": {
+      "width": 1440
+    },
+    "structure": [
+      {
+        "item": "viz_1",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 0,
+          "w": 1440,
+          "h": 400
+        }
+      },
+      {
+        "item": "viz_2",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 400,
+          "w": 1440,
+          "h": 400
+        }
+      },
+      {
+        "item": "viz_3",
+        "type": "block",
+        "position": {
+          "x": 0,
+          "y": 800,
+          "w": 1440,
+          "h": 400
+        }
+      }
+    ],
+    "globalInputs": [
+      "input_time"
+    ]
+  },
+  "defaults": {
+    "dataSources": {
+      "ds.search": {
+        "options": {
+          "queryParameters": {}
+        }
+      }
+    }
+  }
+}
+]]></definition>
+  <meta type="hiddenElements"><![CDATA[{"hideEdit": false, "hideOpenInSearch": false, "hideExport": false}]]></meta>
+</dashboard>
